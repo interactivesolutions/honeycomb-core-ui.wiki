@@ -206,3 +206,33 @@ Goes into structure array of form configuration.
 Parameter | Usage |
 --- | --- |
 options | Array of available options, contains objects with ID and Label.|
+
+## Resource
+Upload resource to server
+
+### Configuration and usage:
+Goes into structure array of form configuration.
+
+```javascript
+{
+  "type": "resource",
+  "fieldID": "logo_id",
+  "label": "Logo",
+  
+  "uploadURL": "Upload url",
+  "viewURL": "View url",
+  "sortable": true,
+  "uploadDataTypes": ["image/jpg","image/jpeg","image/png"],
+  "uploadSize": 1024000,
+  "fileCount": 8
+}
+```
+
+Parameter | Usage |
+--- | --- |
+uploadURL | A HTTP URL where file should be uploaded, Response should return ["id":"real_id"] |
+viewURL | A URL where from the file should be retrieved, format: viewURL + real_id |
+sortable | Can images be sorted or not |
+uploadDataTypes | Mimetypes of files, which are available for upload |
+uploadSize | Size in Bytes for a single resource |
+fileCount | How many files can be uploaded |
