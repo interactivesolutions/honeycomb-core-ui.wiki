@@ -37,7 +37,8 @@ These parameters are used by every single field
   "hidden": 1,
   "note": "Annotation",
   "placeholder": 1,
-  "tabID": "Tab name"
+  "tabID": "Tab name",
+  "dependencies": [{"field_id":"","value":""},{"field_id":""}]
 }
 ```
 Parameter | Usage |
@@ -51,7 +52,8 @@ requiredVisible | Should required be visible (*) |
 hidden | Used in edit forms to hide some information so user can not see it but it required for submit |
 note | Annotation for input field (password needs to be 8-20 symbols and etc) |
 placeholder | Should field have a visible label or should the label be added as PlaceHolder |
-tabID | Form can be splited into tabs, each field can be assigned to a tab |
+tabID | Form can be splitted into tabs, each field can be assigned to a tab |
+dependencies | Field dependency on other fields, when donor field has specific content value or when donor field has any content, value is optional |
 
 ## SingleLine
 Simple single line with multilanguage support.
