@@ -4,11 +4,11 @@ Formbuilder is created to ease the job of backend developers.
 
 ```javascript
 var config   = {
-    "storageURL": "http://www.domain.com/admin/api/service-name",
-    "availableLanguages":["en", "de"],
-    "buttons": [{ "label": "Submit", "type": "submit", "attributes": { "class": "center-block" } }],
-    "structure": [],
-    "divID":"#form"
+    storageURL: "http://www.domain.com/admin/api/service-name",
+    availableLanguages:["en", "de"],
+    buttons: [{ "label": "Submit", "type": "submit", "attributes": { "class": "center-block" } }],
+    structure: [],
+    divID:"#form"
 };
 
 var form = HCService.FormManager.createForm (config);
@@ -28,18 +28,18 @@ These parameters are used by every single field
 
 ```javascript
 {
-  "type": "typeOfField",
-  "fieldID": "fieldID",
-  "label": "FieldLabel",
-  "readonly": 1,
-  "required": 1,
-  "requiredVisible": 1,
-  "hidden": 1,
-  "note": "Annotation",
-  "placeholder": 1,
-  "tabID": "Tab name",
-  "dependencies": [{"field_id":"","value":""},{"field_id":""}],
-  "ignoreContent":1
+  type: "typeOfField",
+  fieldID: "fieldID",
+  label: "FieldLabel",
+  readonly: 1,
+  required: 1,
+  requiredVisible: 1,
+  hidden: 1,
+  note: "Annotation",
+  placeholder: 1,
+  tabID: "Tab name",
+  dependencies: [{"field_id":"","value":""},{"field_id":""}],
+  ignoreContent:1
 }
 ```
 Parameter | Usage |
@@ -65,16 +65,16 @@ Goes into structure array of form configuration.
 
 ```javascript
 {
-  "type": "singleLine",
-  "fieldID": "singleMultiLanguageLine",
-  "label": "Single Line",
-  "editable": 1,
-  "required": 1,
-  "requiredVisible": 1,
+  type: "singleLine",
+  fieldID: "singleMultiLanguageLine",
+  label: "Single Line",
+  editable: 1,
+  required: 1,
+  requiredVisible: 1,
 
-  "multiLanguage":true,
-  "requiredLanguages":["lt", "en"],
-  "maxLength":255
+  multiLanguage:true,
+  requiredLanguages:["lt", "en"],
+  maxLength:255
 }
 ```
 
@@ -92,9 +92,9 @@ Goes into structure array of form configuration.
 
 ```javascript
 {
-  "type": "email",
-  "fieldID": "email",
-  "label": "Email",
+  type: "email",
+  fieldID: "email",
+  label: "Email",
 }
 ```
 
@@ -110,9 +110,9 @@ Goes into structure array of form configuration.
 
 ```javascript
 {
-  "type": "password",
-  "fieldID": "password",
-  "label": "Password",
+  type: "password",
+  fieldID: "password",
+  label: "Password",
 }
 ```
 
@@ -128,13 +128,13 @@ Goes into structure array of form configuration.
 
 ```javascript
 {
-  "type": "textArea",
-  "fieldID": "textArea",
-  "label": "TextArea",
+  type: "textArea",
+  fieldID: "textArea",
+  label: "TextArea",
   
-  "multiLanguage": 1,
-  "requiredLanguages": ['en', 'de'],
-  "rows":"5"
+  multiLanguage: 1,
+  requiredLanguages: ['en', 'de'],
+  rows:"5"
 }
 ```
 
@@ -152,15 +152,15 @@ Goes into structure array of form configuration.
 
 ```javascript
 {
-  "type": "richTextArea",
-  "fieldID": "richTextArea",
-  "label": "Rich Text Area",
+  type: "richTextArea",
+  fieldID: "richTextArea",
+  label: "Rich Text Area",
   
-  "multiLanguage": 1,
-  "requiredLanguages": ["en", "de"],
-  "height": 500,
-  "plugins": [],
-  "toolbar": []
+  multiLanguage: 1,
+  requiredLanguages: ["en", "de"],
+  height: 500,
+  plugins: [],
+  toolbar: []
 }
 ```
 
@@ -179,11 +179,11 @@ Goes into structure array of form configuration.
 
 ```javascript
 {
-  "type": "checkBoxList",
-  "fieldID": "checkBoxList",
-  "label": "Check Box List",
+  type: "checkBoxList",
+  fieldID: "checkBoxList",
+  label: "Check Box List",
   
-  "options": [{"id":"id", "label":"label", "children":[]}],
+  options: [{"id":"id", "label":"label", "children":[]}],
 }
 ```
 
@@ -199,11 +199,11 @@ Goes into structure array of form configuration.
 
 ```javascript
 {
-  "type": "radioList",
-  "fieldID": "radioList",
-  "label": "Radio List",
+  type: "radioList",
+  fieldID: "radioList",
+  label: "Radio List",
   
-  "options": [{"id":"id", "label":"label"}],
+  options: [{"id":"id", "label":"label"}],
 }
 ```
 
@@ -219,16 +219,16 @@ Goes into structure array of form configuration.
 
 ```javascript
 {
-  "type": "resource",
-  "fieldID": "logo_id",
-  "label": "Logo",
+  type: "resource",
+  fieldID: "logo_id",
+  label: "Logo",
   
-  "uploadURL": "Upload url",
-  "viewURL": "View url",
-  "sortable": true,
-  "uploadDataTypes": ["image/jpg","image/jpeg","image/png"],
-  "uploadSize": 1024000,
-  "fileCount": 8
+  uploadURL: "Upload url",
+  viewURL: "View url",
+  sortable: true,
+  uploadDataTypes: ["image/jpg","image/jpeg","image/png"],
+  uploadSize: 1024000,
+  fileCount: 8
 }
 ```
 
@@ -240,3 +240,37 @@ sortable | Can images be sorted or not |
 uploadDataTypes | Mimetypes of files, which are available for upload |
 uploadSize | Size in Bytes for a single resource |
 fileCount | How many files can be uploaded |
+
+
+## DropDownList
+A drop down list. Based on [select2](https://select2.github.io/) code base
+
+### Configuration and usage:
+Goes into structure array of form configuration.
+
+```javascript
+{
+  type: "dropDownList",
+  fieldID: "list_id",
+  label: "Select",
+  
+  options: [[id:"uuid", "label":"Option 1"],
+  search: [
+    minimumInputLength: 1,
+    maximumSelectionLength: 1,
+    ...
+  ],
+  dependencies:[
+    [
+      field_id: "field_id",
+      options_url: http:://myproject.com/data-for-dropdownlist,
+    ]
+  ]
+}
+```
+
+Parameter | Usage |
+--- | --- |
+options| Data list already available, and can be set when form will pop up |
+search | This field parsing data to [select2 options](https://select2.github.io/options.html) to enable its functionality |
+dependencies | An array with dependencies and options_url. Options_url parameter defines the url where the filtered data should be loaded from. It will automatically add `?field_id=field_value` to the url then field with `field_id` will change. And of course it will load available data. |
