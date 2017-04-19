@@ -66,7 +66,7 @@ hidden | Used in edit forms to hide some information so user can not see it but 
 note | Annotation for input field (password needs to be 8-20 symbols and etc) |
 placeholder | Should field have a visible label or should the label be added as PlaceHolder |
 tabID | Form can be splitted into tabs, each field can be assigned to a tab |
-dependencies | Field dependency on other fields, when donor field has specific content value or when donor field has any content, value is optional |
+dependencies | Field dependency on other fields, when donor field has specific content value or when donor field has specific value, only then this field id should be visible. Value is optional |
 ignoreContent| Field will act as option for saving record, but not actual record value (for example call some function after save is complete) |
 
 ## SingleLine
@@ -286,3 +286,13 @@ Parameter | Usage |
 options| Data list already available, and can be set when form will pop up |
 search | This field parsing data to [select2 options](https://select2.github.io/options.html) to enable its functionality |
 dependencies | An array with dependencies and options_url. Options_url parameter defines the url where the filtered data should be loaded from. It will automatically add `?field_id=field_value` to the url then field with `field_id` will change. And of course it will load available data. |
+
+Dependencies array element:
+```json
+[
+"field_id":"field_id",
+"field_value":"value",
+"options_url":"http://...",
+"send_as":"new_id"
+]
+```
