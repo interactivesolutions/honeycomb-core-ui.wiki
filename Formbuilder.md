@@ -266,7 +266,7 @@ Goes into structure array of form configuration.
   fieldID: "list_id",
   label: "Select",
   
-  options: [[id:"uuid", "label":"Option 1"],
+  options: [[id:"uuid", "label":"Option 1"]],
   search: [
     minimumInputLength: 1,
     maximumSelectionLength: 1,
