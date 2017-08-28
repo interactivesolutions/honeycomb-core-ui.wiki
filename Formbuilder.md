@@ -50,7 +50,7 @@ These parameters are used by every single field
   note: "Annotation",
   placeholder: 1,
   tabID: "Tab name",
-  dependencies: [{"field_id":"","value":""},{"field_id":""}],
+  dependencies: [{"field_id":"","field_value":""},{"field_id":""}],
   ignoreContent:1
 }
 ```
